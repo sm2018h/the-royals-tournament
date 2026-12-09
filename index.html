@@ -622,13 +622,23 @@
       };
     }
 
-    function loadCloudConfig() {
+        function loadCloudConfig() {
+      let saved = {};
       try {
         const raw = localStorage.getItem(CLOUD_CFG_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) saved = JSON.parse(raw);
       } catch (e) {}
-      return { sbUrl: '', sbKey: '', slug: 'the-royals-champions', adminPin: '' };
+      const FIXED_URL = 'https://sffpwoqfeptqzilwiuvp.supabase.co';
+      const FIXED_KEY = 'ضع_مفتاح_eyJhbGciOi_هنا';
+      const FIXED_PIN = 's1234567890';
+      return {
+        sbUrl: saved.sbUrl || FIXED_URL,
+        sbKey: saved.sbKey || FIXED_KEY,
+        slug: saved.slug || 'the-royals-champions',
+        adminPin: saved.adminPin || FIXED_PIN
+      };
     }
+
 
     let cloudCfg = loadCloudConfig();
     let state = loadState();
@@ -643,7 +653,8 @@
         return 'admin';
       }
       const savedRole = localStorage.getItem('the_royals_role_v1');
-      return savedRole === 'visitor' ? 'visitor' : 'admin';
+            return savedRole === 'admin' ? 'admin' : 'visitor';
+
     }
 
     let currentRole = getInitialRole();
