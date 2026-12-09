@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بطولة دوري أبطال THE ROYALS — النتائج المباشرة ولوحة الإدارة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #07050f;
+      --royal-purple: #180b2e;
+      --royal-card: rgba(23, 12, 46, 0.86);
+      --neon-pink: #ec4899;
+      --neon-purple: #a855f7;
+      --gold-light: #fde047;
+      --gold-mid: #eab308;
+      --gold-dark: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(236, 72, 153, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.25) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(126, 34, 206, 0.22) 0%, transparent 50%),
+        linear-gradient(180deg, #090614 0%, #110824 50%, #07040e 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .sakura-petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.28;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg) translateX(0px);
+        opacity: 0;
+      }
+      15% { opacity: 0.35; }
+      85% { opacity: 0.3; }
+      100% {
+        transform: translateY(110vh) rotate(540deg) translateX(-45px);
+        opacity: 0;
+      }
+    }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fef08a 0%, #eab308 55%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(234, 179, 8, 0.35));
+    }
+
+    .gold-border {
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      box-shadow: 0 0 22px rgba(234, 179, 8, 0.12), inset 0 0 14px rgba(168, 85, 247, 0.14);
+    }
+
+    .motto-banner {
+      background: linear-gradient(90deg, rgba(17, 9, 36, 0.95) 0%, rgba(44, 21, 82, 0.95) 50%, rgba(17, 9, 36, 0.95) 100%);
+      border: 1.5px solid #eab308;
+      box-shadow: 0 0 25px rgba(234, 179, 8, 0.25), inset 0 0 12px rgba(234, 179, 8, 0.18);
+      clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+    }
+
+    .glass-panel {
+      background: var(--royal-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(192, 132, 252, 0.24);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .player-card-row {
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .player-card-row:hover {
+      transform: translateY(-1px);
+      border-color: rgba(236, 72, 153, 0.65);
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.18);
+    }
+
+    .qualified-glow {
+      border-right: 4px solid #eab308;
+      background: linear-gradient(90deg, rgba(23, 12, 46, 0.85) 0%, rgba(234, 179, 8, 0.11) 100%);
+    }
+
+    .opponent-chip {
+      transition: all 0.15s ease;
+    }
+    .opponent-chip:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-action {
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .btn-action:active {
+      transform: scale(0.93);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090514;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4c1d95;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ec4899;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 16px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall 3.2s ease-out forwards;
+    }
+
+    body.visitor-mode .admin-only {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="relative pb-16">
+  <div id="sakura-container" aria-hidden="true"></div>
+  <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Custom Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="glass-panel gold-border rounded-2xl max-w-md w-full p-6 text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-full bg-pink-500/20 border border-pink-500 flex items-center justify-center text-pink-400 text-2xl font-bold">!</div>
+      <h3 id="confirm-title" class="text-xl font-extrabold text-white">تأكيد الإجراء</h3>
+      <p id="confirm-message" class="text-slate-300 text-sm leading-relaxed">هل أنت متأكد من تنفيذ هذا الإجراء؟</p>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button id="confirm-yes-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-700 hover:from-pink-500 hover:to-purple-600 text-white font-bold text-sm shadow-lg cursor-pointer">
+          نعم، تأكيد
+        </button>
+        <button id="confirm-no-btn" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-600 cursor-pointer">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Modal -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-panel gold-border rounded-2xl max-w-sm w-full p-6 text-center space-y-4">
+      <div class="text-3xl">🔐</div>
+      <h3 class="text-lg font-black text-yellow-300">دخول لوحة الأدمن</h3>
+      <p class="text-xs text-slate-300">أدخل رمز الأدمن للتمكن من تعديل النتائج وإضافة المتغيرات.</p>
+      <input
+        id="pin-input"
+        type="password"
+        placeholder="رمز الأدمن (PIN)"
+        onkeydown="if(event.key==='Enter') verifyAdminPin()"
+        class="w-full bg-slate-950 border border-purple-500/50 focus:border-yellow-400 rounded-xl px-4 py-2.5 text-center text-white font-bold outline-none"
+      />
+      <div class="flex items-center justify-center gap-2 pt-1">
+        <button onclick="verifyAdminPin()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-yellow-500 to-amber-600 text-slate-950 font-black text-xs cursor-pointer">
+          دخول الأدمن
+        </button>
+        <button onclick="closePinModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 font-bold text-xs cursor-pointer">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Online Cloud Sync Settings Modal (Supabase) -->
+  <div id="cloud-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-panel gold-border rounded-2xl max-w-lg w-full p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-purple-500/25 pb-3">
+        <h3 class="text-lg font-black text-yellow-300 flex items-center gap-2">
+          <span>☁️</span>
+          <span>إعدادات المزامنة السحابية أونلاين (للزوار والأدمن)</span>
+        </h3>
+        <button onclick="closeCloudModal()" class="text-slate-400 hover:text-white text-sm cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        لجعل الزوار يشاهدون النتائج أونلاين من أي جهاز وتحديثها فوراً من لوحة الأدمن، اربط الصفحة بقاعدة بيانات <strong class="text-yellow-300">Supabase</strong> المجانية (جدول باسم <code class="text-pink-300">tournaments</code> يحتوي على عمود <code class="text-pink-300">id</code> نصي وعمود <code class="text-pink-300">payload</code> نوع <code class="text-pink-300">jsonb</code>).
+      </p>
+
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block text-purple-200 font-bold mb-1">Supabase Project URL</label>
+          <input id="cfg-sb-url" type="text" placeholder="https://xxxx.supabase.co" class="w-full bg-slate-950 border border-purple-500/40 rounded-xl px-3 py-2 text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-purple-200 font-bold mb-1">Supabase Anon Key</label>
+          <input id="cfg-sb-key" type="password" placeholder="eyJhbGciOi..." class="w-full bg-slate-950 border border-purple-500/40 rounded-xl px-3 py-2 text-white outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-purple-200 font-bold mb-1">معرّف البطولة في السحابة (Slug)</label>
+            <input id="cfg-sb-slug" type="text" placeholder="the-royals-champions" class="w-full bg-slate-950 border border-purple-500/40 rounded-xl px-3 py-2 text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-purple-200 font-bold mb-1">رمز حماية الأدمن (PIN اختياري)</label>
+            <input id="cfg-admin-pin" type="text" placeholder="اتركه فارغاً بدون رمز" class="w-full bg-slate-950 border border-purple-500/40 rounded-xl px-3 py-2 text-white outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-purple-500/20">
+        <button onclick="pullFromCloud(true)" class="px-3.5 py-2 rounded-xl bg-purple-900/80 hover:bg-purple-800 text-purple-100 font-bold text-xs cursor-pointer">
+          🔄 جلب من السحابة الآن
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="saveCloudConfigAndPush()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-black text-xs cursor-pointer">
+            💾 حفظ ورفع النتائج أونلاين
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 space-y-6">
+
+    <!-- Top Role Switcher & Online Status Bar -->
+    <div class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border border-yellow-500/30">
+      <div class="flex items-center gap-2">
+        <button id="role-visitor-btn" onclick="setRoleMode('visitor')" class="btn-action px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black cursor-pointer flex items-center gap-1.5">
+          <span>👁️</span> صفحة الزوار (مشاهدة النتائج)
+        </button>
+        <button id="role-admin-btn" onclick="requestAdminMode()" class="btn-action px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black cursor-pointer flex items-center gap-1.5">
+          <span>🛠️</span> لوحة الأدمن (تعديل ومتغيرات)
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="sync-status-badge" class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300 font-bold">
+          💾 وضع محلي (Local)
+        </span>
+        <button onclick="copyVisitorLink()" class="btn-action px-3 py-1.5 rounded-xl bg-pink-950/80 hover:bg-pink-900 border border-pink-500/40 text-pink-200 font-bold cursor-pointer">
+          🔗 نسخ رابط الزوار
+        </button>
+        <button onclick="openCloudModal()" class="admin-only btn-action px-3 py-1.5 rounded-xl bg-purple-950/90 hover:bg-purple-900 border border-purple-500/40 text-purple-200 font-bold cursor-pointer">
+          ☁️ إعداد السحابة (Online)
+        </button>
+        <button onclick="pushToCloud()" class="admin-only btn-action px-3 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-200 font-bold cursor-pointer">
+          🚀 نشر للزوار
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Clan Branding Bar -->
+    <header class="glass-panel gold-border rounded-3xl p-4 sm:p-7 relative overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 text-xs sm:text-sm">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-purple-950/90 border border-purple-500/40 text-purple-200 font-extrabold tracking-wider">
+            FREE FIRE ESPORTS
+          </span>
+          <span class="px-3 py-1 rounded-full bg-pink-950/80 border border-pink-500/40 text-pink-300 font-bold">
+            فوز أو خسارة فقط • لا يوجد تعادل
+          </span>
+        </div>
+
+        <div class="admin-only flex flex-wrap items-center gap-2">
+          <button onclick="exportData()" title="تصدير نسخة احتياطية" class="btn-action px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <span>📥</span> حفظ نسخة (JSON)
+          </button>
+          <label title="استيراد نسخة احتياطية" class="btn-action px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <span>📤</span> استيراد
+            <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+          </label>
+          <button onclick="requestResetTournament()" class="btn-action px-3 py-1.5 rounded-xl bg-red-950/80 hover:bg-red-900/90 border border-red-500/40 text-red-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <span>🔄</span> تصفير البطولة
+          </button>
+        </div>
+      </div>
+
+      <!-- Center Title & Crown Emblem -->
+      <div class="text-center space-y-2 my-2">
+        <div class="inline-flex items-center justify-center gap-2 text-yellow-400 text-sm font-extrabold tracking-widest uppercase">
+          <span>👑</span>
+          <span>CHAMPIONS LEAGUE SYSTEM</span>
+          <span>👑</span>
+        </div>
+        <h1 id="tournament-title" onblur="updateMeta('title', this.innerText)" class="text-2xl sm:text-4xl md:text-5xl font-black gold-text leading-tight outline-none focus:ring-2 focus:ring-yellow-400/50 rounded-lg px-2">
+          بطولة دوري أبطال THE ROYALS
+        </h1>
+        <p id="tournament-subtitle" onblur="updateMeta('subtitle', this.innerText)" class="text-sm sm:text-lg text-purple-200 font-bold outline-none focus:ring-2 focus:ring-purple-400/50 rounded-lg px-2">
+          النظام الموحد • مواجهة الجميع وتجميع النقاط ثم الإقصائيات
+        </p>
+
+        <div class="pt-2 flex justify-center">
+          <div class="motto-banner px-8 sm:px-14 py-2.5 inline-block">
+            <span id="tournament-motto" onblur="updateMeta('motto', this.innerText)" class="text-base sm:text-xl font-black text-yellow-300 tracking-wide outline-none">
+              ⚔️ أثبت وجودك والعب بشرف ⚔️
+            </span>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400 pt-1">
+          ONE TEAM • ONE FAMILY • ONE GOAL
+          <span class="admin-only"> — (في وضع الأدمن يمكنك الضغط على العنوان أو الشعار لتعديله مباشرة)</span>
+        </p>
+      </div>
+
+      <!-- Custom Tournament Variables Display Strip -->
+      <div id="custom-vars-display" class="mt-4 flex flex-wrap items-center justify-center gap-2"></div>
+
+      <!-- Mode Switcher & Points Rule Controls -->
+      <div class="mt-6 pt-4 border-t border-purple-500/25 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center bg-slate-950/90 p-1.5 rounded-2xl border border-purple-500/30 w-full md:w-auto">
+          <button id="tab-unified" onclick="switchMode('unified')" class="flex-1 md:flex-initial px-4 sm:px-6 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer">
+            🏆 النظام الموحد (الكل ضد الكل)
+          </button>
+          <button id="tab-groups" onclick="switchMode('groups')" class="flex-1 md:flex-initial px-4 sm:px-6 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer">
+            🛡️ نظام الفرق والمجموعات
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
+          <div class="admin-only flex items-center gap-2 bg-slate-950/80 px-3.5 py-2 rounded-xl border border-yellow-500/30">
+            <span class="text-slate-300 font-bold">نقاط الفوز التلقائية:</span>
+            <select id="points-per-win" onchange="updatePointsPerWin(this.value)" class="bg-purple-950 text-yellow-300 font-extrabold px-2 py-1 rounded-lg border border-yellow-500/40 outline-none cursor-pointer">
+              <option value="3">3 نقاط</option>
+              <option value="2">2 نقطتان</option>
+              <option value="1">1 نقطة</option>
+            </select>
+          </div>
+          <div class="bg-slate-950/80 px-3.5 py-2 rounded-xl border border-pink-500/30 text-pink-300 font-extrabold">
+            إجمالي المشاركين: <span id="total-players-badge" class="text-white">15</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ADMIN CUSTOM VARIABLES MANAGER -->
+    <section class="admin-only glass-panel rounded-2xl p-4 sm:p-5 border border-yellow-500/30 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base sm:text-lg font-black text-yellow-300 flex items-center gap-2">
+          <span>🧩</span>
+          <span>إدارة المتغيرات المخصصة (متغيرات البطولة ومتغيرات اللاعبين)</span>
+        </h2>
+        <span class="text-[11px] text-slate-300">تظهر تلقائياً للزوار في الصفحة المباشرة</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-slate-950/75 rounded-xl p-3.5 border border-purple-500/25 space-y-2.5">
+          <div class="text-xs font-extrabold text-pink-300">📌 متغيرات البطولة (مثال: الجائزة، الموسم، النظام، عدد المتأهلين)</div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="tvar-key" type="text" placeholder="اسم المتغير (مثال: الجائزة)" class="flex-1 bg-slate-900 border border-purple-500/35 rounded-lg px-3 py-1.5 text-xs text-white outline-none" />
+            <input id="tvar-val" type="text" placeholder="القيمة (مثال: 500 جوهرة)" class="flex-1 bg-slate-900 border border-purple-500/35 rounded-lg px-3 py-1.5 text-xs text-white outline-none" />
+            <button onclick="addTournamentVar()" class="btn-action px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-pink-600 to-purple-700 text-white font-extrabold text-xs cursor-pointer whitespace-nowrap">
+              + إضافة
+            </button>
+          </div>
+          <div id="tvar-list" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <div class="bg-slate-950/75 rounded-xl p-3.5 border border-purple-500/25 space-y-2.5">
+          <div class="text-xs font-extrabold text-yellow-300">👤 متغيرات إضافية لكل لاعب (مثال: ID، البويا، الهيدشوت)</div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="pvar-label" type="text" placeholder="اسم الحقل لكل لاعب (مثال: ID أو البويا)" class="flex-1 bg-slate-900 border border-yellow-500/35 rounded-lg px-3 py-1.5 text-xs text-white outline-none" />
+            <button onclick="addPlayerCustomField()" class="btn-action px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-yellow-500 to-amber-600 text-slate-950 font-black text-xs cursor-pointer whitespace-nowrap">
+              + إضافة متغير للاعبين
+            </button>
+          </div>
+          <div id="pvar-fields-list" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace Grid -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- Standings / Groups -->
+      <section class="xl:col-span-7 space-y-5">
+
+        <div class="admin-only glass-panel gold-border rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base sm:text-lg font-black text-yellow-300 flex items-center gap-2">
+              <span>⚔️</span>
+              <span>تسجيل مباراة جديدة (تحديث النقاط والخصوم تلقائياً)</span>
+            </h2>
+            <span class="text-[11px] text-purple-300 bg-purple-950/80 border border-purple-500/30 px-2.5 py-0.5 rounded-lg font-bold">
+              يُضيف الفوز والخسارة والخصم لكلا اللاعبين
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] text-slate-400 font-bold mb-1">اللاعب الأول (A)</label>
+              <select id="match-player-a" class="w-full bg-slate-950/90 border border-purple-500/40 focus:border-pink-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white font-bold outline-none cursor-pointer"></select>
+            </div>
+
+            <div class="sm:col-span-1 text-center font-black text-pink-400 text-sm pt-0 sm:pt-4">VS</div>
+
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] text-slate-400 font-bold mb-1">اللاعب الثاني (B)</label>
+              <select id="match-player-b" class="w-full bg-slate-950/90 border border-purple-500/40 focus:border-pink-500 rounded-xl px-3 py-2 text-xs sm:text-sm text-white font-bold outline-none cursor-pointer"></select>
+            </div>
+
+            <div class="sm:col-span-3 flex flex-col gap-1.5 pt-1 sm:pt-4">
+              <button onclick="recordQuickMatch('A')" class="btn-action w-full px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-extrabold text-xs shadow cursor-pointer">
+                🏆 فوز الأول (A)
+              </button>
+              <button onclick="recordQuickMatch('B')" class="btn-action w-full px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-700 hover:from-pink-500 hover:to-purple-600 text-white font-extrabold text-xs shadow cursor-pointer">
+                🏆 فوز الثاني (B)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-pink-500/30 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="section-heading" class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+              <span class="text-yellow-400">📊</span>
+              <span>جدول الترتيب — النظام الموحد (الكل ضد الكل)</span>
+            </h2>
+            <span class="text-xs text-yellow-300/90 bg-yellow-500/10 border border-yellow-500/30 px-2.5 py-1 rounded-lg font-bold">
+              يتأهل أول 8 مراكز للإقصائيات
+            </span>
+          </div>
+
+          <div class="admin-only flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="new-player-input"
+              type="text"
+              placeholder="اكتب اسم اللاعب الجديد لإضافة مربع لاعب..."
+              onkeydown="if(event.key==='Enter') addNewPlayer()"
+              class="flex-1 bg-slate-950/90 border border-purple-500/40 focus:border-pink-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none"
+            />
+            <select id="target-group-select" class="hidden bg-slate-950/90 border border-purple-500/40 rounded-xl px-3 py-2.5 text-sm text-purple-200 font-bold outline-none"></select>
+            <button onclick="addNewPlayer()" class="btn-action px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-700 hover:from-pink-500 hover:to-purple-600 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+              <span>➕</span> إضافة مربع لاعب جديد
+            </button>
+          </div>
+
+          <div id="add-group-bar" class="admin-only hidden pt-3 border-t border-purple-500/20 flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="new-group-input"
+              type="text"
+              placeholder="اسم الفريق أو المجموعة الجديدة (مثال: المجموعة E أو فريق الأساطير)..."
+              onkeydown="if(event.key==='Enter') addNewGroup()"
+              class="flex-1 bg-slate-950/90 border border-yellow-500/40 focus:border-yellow-400 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none"
+            />
+            <button onclick="addNewGroup()" class="btn-action px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-600 to-amber-700 hover:from-yellow-500 hover:to-amber-600 text-slate-950 font-black text-sm shadow-lg flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+              <span>🛡️</span> إضافة فريق / مجموعة
+            </button>
+          </div>
+        </div>
+
+        <div id="unified-view" class="space-y-2.5">
+          <div class="hidden sm:grid grid-cols-12 gap-2 px-4 py-2.5 rounded-xl bg-purple-950/80 border border-purple-500/30 text-xs font-extrabold text-purple-200 text-center">
+            <div class="col-span-1">المركز</div>
+            <div class="col-span-3 text-right pr-2">اللاعب والخصوم</div>
+            <div class="col-span-1">لعب</div>
+            <div class="col-span-2">فوز (W)</div>
+            <div class="col-span-2">خسارة (L)</div>
+            <div class="col-span-2">النقاط (PTS)</div>
+            <div class="col-span-1 admin-only">حذف</div>
+          </div>
+          <div id="unified-players-list" class="space-y-2.5"></div>
+        </div>
+
+        <div id="groups-view" class="hidden space-y-5">
+          <div id="groups-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+      </section>
+
+      <!-- Knockout Stage -->
+      <aside class="xl:col-span-5 space-y-5">
+        <div class="glass-panel gold-border rounded-2xl p-4 sm:p-5 space-y-5">
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-yellow-500/25">
+            <div>
+              <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                <span class="text-yellow-400">⚔️</span>
+                <span>الأدوار الإقصائية (خروج المغلوب)</span>
+              </h2>
+              <p class="text-xs text-slate-300 mt-0.5 admin-only">اضغط على اسم الفائز في كل مواجهة لتصعيده للدور التالي</p>
+              <p class="text-xs text-purple-300 mt-0.5 visitor-only-note">متابعة مباشرة لمسار التصفيات والنهائي</p>
+            </div>
+            <button onclick="autoSeedTop8()" class="admin-only btn-action px-3.5 py-2 rounded-xl bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 text-slate-950 font-black text-xs shadow-lg flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap">
+              <span>⚡</span> تأهيل المتصدرين تلقائياً
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-b from-yellow-500/20 via-purple-950/60 to-slate-950/90 border-2 border-yellow-400/70 p-4 text-center relative overflow-hidden">
+            <div class="text-4xl mb-1 drop-shadow-[0_0_15px_rgba(250,204,21,0.8)]">🏆</div>
+            <div class="text-xs font-extrabold tracking-widest text-yellow-300 uppercase">بطل دوري أبطال THE ROYALS</div>
+            <div id="champion-display" class="text-2xl sm:text-3xl font-black gold-text mt-1 min-h-[2.25rem]">
+              في انتظار حسم النهائي...
+            </div>
+            <button id="clear-champion-btn" onclick="clearChampion()" class="admin-only hidden mt-2 text-[11px] text-slate-400 hover:text-pink-400 underline cursor-pointer">
+              إلغاء تتويج البطل
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black text-pink-400 flex items-center gap-1.5">
+                <span>🔥</span> ربع النهائي (Quarter-Finals)
+              </h3>
+              <button onclick="addKnockoutMatch('qf')" class="admin-only btn-action text-[11px] px-2.5 py-1 rounded-lg bg-purple-900/80 hover:bg-purple-800 border border-purple-500/40 text-purple-200 font-bold cursor-pointer">
+                + إضافة مباراة
+              </button>
+            </div>
+            <div id="qf-matches" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2.5"></div>
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-purple-500/20">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-black text-purple-300 flex items-center gap-1.5">
+                <span>⚡</span> نصف النهائي (Semi-Finals)
+              </h3>
+              <button onclick="addKnockoutMatch('sf')" class="admin-only btn-action text-[11px] px-2.5 py-1 rounded-lg bg-purple-900/80 hover:bg-purple-800 border border-purple-500/40 text-purple-200 font-bold cursor-pointer">
+                + إضافة مباراة
+              </button>
+            </div>
+            <div id="sf-matches" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2.5"></div>
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-yellow-500/25">
+            <h3 class="text-sm font-black text-yellow-400 flex items-center gap-1.5">
+              <span>👑</span> المباراة النهائية (The Grand Final)
+            </h3>
+            <div id="final-match" class="space-y-2"></div>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_PLAYERS = [
+      'أبو جوري', 'سكيلد', 'تانجيرو', 'غفال', 'أشرف',
+      'أكرم', 'هيثم', 'ريان', 'هشام', 'إلياس',
+      'فايز', 'منذر', 'فيكس', 'إيلي', 'عبودي'
+    ];
+
+    const STORAGE_KEY = 'the_royals_ucl_tournament_v2';
+    const CLOUD_CFG_KEY = 'the_royals_cloud_cfg_v1';
+    const ADMIN_AUTH_KEY = 'the_royals_admin_authed_v1';
+
+    function createDefaultState() {
+      const players = INITIAL_PLAYERS.map((name, idx) => {
+        const mod = idx % 4;
+        return {
+          id: 'p_' + (idx + 1) + '_' + Date.now(),
+          name: name,
+          wins: 0,
+          losses: 0,
+          points: 0,
+          groupId: mod === 0 ? 'g_a' : mod === 1 ? 'g_b' : mod === 2 ? 'g_c' : 'g_d',
+          customValues: {},
+          matchesLog: []
+        };
+      });
+
+      return {
+        meta: {
+          title: 'بطولة دوري أبطال THE ROYALS',
+          subtitle: 'النظام الموحد • مواجهة الجميع وتجميع النقاط ثم الإقصائيات',
+          motto: '⚔️ أثبت وجودك والعب بشرف ⚔️'
+        },
+        mode: 'unified',
+        pointsPerWin: 3,
+        tournamentVars: [
+          { id: 'tv_1', key: 'النظام', value: 'فوز أو خسارة (بدون تعادل)' },
+          { id: 'tv_2', key: 'المتأهلون', value: 'أول 8 مراكز' }
+        ],
+        playerCustomFields: [],
+        players: players,
+        groups: [
+          { id: 'g_a', name: 'المجموعة A' },
+          { id: 'g_b', name: 'المجموعة B' },
+          { id: 'g_c', name: 'المجموعة C' },
+          { id: 'g_d', name: 'المجموعة D' }
+        ],
+        knockout: {
+          qf: [
+            { id: 'qf1', label: 'ربع النهائي 1', p1: '', p2: '', winner: '' },
+            { id: 'qf2', label: 'ربع النهائي 2', p1: '', p2: '', winner: '' },
+            { id: 'qf3', label: 'ربع النهائي 3', p1: '', p2: '', winner: '' },
+            { id: 'qf4', label: 'ربع النهائي 4', p1: '', p2: '', winner: '' }
+          ],
+          sf: [
+            { id: 'sf1', label: 'نصف النهائي 1', p1: '', p2: '', winner: '' },
+            { id: 'sf2', label: 'نصف النهائي 2', p1: '', p2: '', winner: '' }
+          ],
+          final: { id: 'fin1', label: 'النهائي الكبير', p1: '', p2: '', winner: '' }
+        }
+      };
+    }
+
+    function loadCloudConfig() {
+      try {
+        const raw = localStorage.getItem(CLOUD_CFG_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { sbUrl: '', sbKey: '', slug: 'the-royals-champions', adminPin: '' };
+    }
+
+    let cloudCfg = loadCloudConfig();
+    let state = loadState();
+    let expandedPlayers = new Set();
+
+    function getInitialRole() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'visitor' || window.location.hash === '#visitor') {
+        return 'visitor';
+      }
+      if (params.get('mode') === 'admin') {
+        return 'admin';
+      }
+      const savedRole = localStorage.getItem('the_royals_role_v1');
+      return savedRole === 'visitor' ? 'visitor' : 'admin';
+    }
+
+    let currentRole = getInitialRole();
+
+    function applyRoleUI() {
+      const isVisitor = currentRole === 'visitor';
+      document.body.classList.toggle('visitor-mode', isVisitor);
+
+      const vBtn = document.getElementById('role-visitor-btn');
+      const aBtn = document.getElementById('role-admin-btn');
+
+      if (isVisitor) {
+        vBtn.className = 'btn-action px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black cursor-pointer flex items-center gap-1.5 bg-gradient-to-r from-pink-600 to-purple-700 text-white shadow';
+        aBtn.className = 'btn-action px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black cursor-pointer flex items-center gap-1.5 bg-slate-900 text-slate-400 hover:text-white border border-slate-700';
+      } else {
+        aBtn.className = 'btn-action px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black cursor-pointer flex items-center gap-1.5 bg-gradient-to-r from-yellow-500 to-amber-600 text-slate-950 shadow';
+        vBtn.className = 'btn-action px-4 py-1.5 rounded-xl text-xs sm:text-sm font-black cursor-pointer flex items-center gap-1.5 bg-slate-900 text-slate-400 hover:text-white border border-slate-700';
+      }
+
+      const editableIds = ['tournament-title', 'tournament-subtitle', 'tournament-motto'];
+      editableIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.contentEditable = String(!isVisitor);
+      });
+
+      document.querySelectorAll('.visitor-only-note').forEach(el => {
+        el.classList.toggle('hidden', !isVisitor);
+      });
+    }
+
+    function setRoleMode(role) {
+      currentRole = role;
+      localStorage.setItem('the_royals_role_v1', role);
+      applyRoleUI();
+      renderAll();
+      showToast(role === 'visitor' ? 'تم التبديل إلى صفحة الزوار (عرض النتائج)' : 'تم التبديل إلى لوحة الأدمن', 'info');
+    }
+
+    function requestAdminMode() {
+      if (currentRole === 'admin') return;
+      if (cloudCfg.adminPin && sessionStorage.getItem(ADMIN_AUTH_KEY) !== cloudCfg.adminPin) {
+        document.getElementById('pin-input').value = '';
+        const modal = document.getElementById('pin-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => document.getElementById('pin-input').focus(), 80);
+        return;
+      }
+      setRoleMode('admin');
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById('pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyAdminPin() {
+      const entered = document.getElementById('pin-input').value.trim();
+      if (entered === cloudCfg.adminPin) {
+        sessionStorage.setItem(ADMIN_AUTH_KEY, entered);
+        closePinModal();
+        setRoleMode('admin');
+      } else {
+        showToast('رمز الأدمن غير صحيح!', 'danger');
+      }
+    }
+
+    function copyVisitorLink() {
+      const url = new URL(window.location.href);
+      url.searchParams.set('mode', 'visitor');
+      navigator.clipboard?.writeText(url.toString()).then(() => {
+        showToast('تم نسخ رابط صفحة الزوار المباشر!', 'success');
+      }).catch(() => {
+        showToast('الرابط: ' + url.toString(), 'info');
+      });
+    }
+
+    function updateSyncBadge(text, type = 'local') {
+      const badge = document.getElementById('sync-status-badge');
+      if (!badge) return;
+      if (type === 'online') {
+        badge.className = 'px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-500/50 text-emerald-200 font-bold';
+      } else if (type === 'error') {
+        badge.className = 'px-3 py-1 rounded-full bg-rose-950/90 border border-rose-500/50 text-rose-200 font-bold';
+      } else {
+        badge.className = 'px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300 font-bold';
+      }
+      badge.innerText = text;
+    }
+
+    function hasCloudConfig() {
+      return Boolean(cloudCfg.sbUrl && cloudCfg.sbKey && cloudCfg.slug);
+    }
+
+    function openCloudModal() {
+      document.getElementById('cfg-sb-url').value = cloudCfg.sbUrl || '';
+      document.getElementById('cfg-sb-key').value = cloudCfg.sbKey || '';
+      document.getElementById('cfg-sb-slug').value = cloudCfg.slug || 'the-royals-champions';
+      document.getElementById('cfg-admin-pin').value = cloudCfg.adminPin || '';
+      const modal = document.getElementById('cloud-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCloudModal() {
+      const modal = document.getElementById('cloud-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function saveCloudConfigAndPush() {
+      cloudCfg = {
+        sbUrl: document.getElementById('cfg-sb-url').value.trim().replace(/\/+$/, ''),
+        sbKey: document.getElementById('cfg-sb-key').value.trim(),
+        slug: (document.getElementById('cfg-sb-slug').value.trim() || 'the-royals-champions'),
+        adminPin: document.getElementById('cfg-admin-pin').value.trim()
+      };
+      localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
+      closeCloudModal();
+      if (hasCloudConfig()) {
+        await pushToCloud(true);
+      } else {
+        updateSyncBadge('💾 وضع محلي (Local)', 'local');
+        showToast('تم حفظ الإعدادات المحلية', 'info');
+      }
+    }
+
+    async function pushToCloud(silent = false) {
+      if (!hasCloudConfig()) {
+        if (!silent) showToast('أدخل بيانات السحابة أولاً من زر "إعداد السحابة"', 'warning');
+        return;
+      }
+      try {
+        updateSyncBadge('⏳ جاري الرفع أونلاين...', 'online');
+        const endpoint = `${cloudCfg.sbUrl}/rest/v1/tournaments?on_conflict=id`;
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': cloudCfg.sbKey,
+            'Authorization': `Bearer ${cloudCfg.sbKey}`,
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify([{
+            id: cloudCfg.slug,
+            payload: state,
+            updated_at: new Date().toISOString()
+          }])
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        updateSyncBadge('☁️ متصل أونلاين (مزامنة حية)', 'online');
+        if (!silent) showToast('تم نشر النتائج للزوار أونلاين بنجاح!', 'success');
+      } catch (err) {
+        updateSyncBadge('⚠️ تعذر الاتصال بالسحابة', 'error');
+        if (!silent) showToast('تعذر الرفع للسحابة، تحقق من الرابط والجدول', 'danger');
+      }
+    }
+
+    async function pullFromCloud(showMsg = false) {
+      if (!hasCloudConfig()) return;
+      try {
+        const endpoint = `${cloudCfg.sbUrl}/rest/v1/tournaments?id=eq.${encodeURIComponent(cloudCfg.slug)}&select=payload`;
+        const res = await fetch(endpoint, {
+          headers: {
+            'apikey': cloudCfg.sbKey,
+            'Authorization': `Bearer ${cloudCfg.sbKey}`
+          }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+          state = normalizeState(rows[0].payload);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+          updateSyncBadge('☁️ متصل أونلاين (مزامنة حية)', 'online');
+          if (showMsg) showToast('تم جلب أحدث النتائج من السحابة!', 'success');
+        } else {
+          updateSyncBadge('☁️ متصل (لا توجد بيانات محفوظة بعد)', 'online');
+          if (showMsg) showToast('لا توجد بيانات محفوظة لهذا المعرّف بعد', 'info');
+        }
+      } catch (err) {
+        updateSyncBadge('⚠️ وضع محلي (فشل جلب السحابة)', 'error');
+        if (showMsg) showToast('تعذر الجلب من السحابة', 'danger');
+      }
+    }
+
+    function normalizeState(parsed) {
+      if (!Array.isArray(parsed.players)) parsed.players = [];
+      if (!Array.isArray(parsed.tournamentVars)) parsed.tournamentVars = [];
+      if (!Array.isArray(parsed.playerCustomFields)) parsed.playerCustomFields = [];
+      parsed.players.forEach(p => {
+        if (!Array.isArray(p.matchesLog)) p.matchesLog = [];
+        if (!p.customValues || typeof p.customValues !== 'object') p.customValues = {};
+      });
+      return parsed;
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return normalizeState(JSON.parse(saved));
+        }
+      } catch (e) {}
+      return createDefaultState();
+    }
+
+    function saveState(autoPush = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (autoPush && hasCloudConfig() && currentRole === 'admin') {
+        pushToCloud(true);
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-400 text-emerald-100',
+        warning: 'bg-amber-950/95 border-amber-400 text-amber-100',
+        danger: 'bg-rose-950/95 border-rose-400 text-rose-100',
+        info: 'bg-purple-950/95 border-pink-400 text-purple-100'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>✨</span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    let pendingConfirmCallback = null;
+    function showConfirm(title, message, onConfirm) {
+      document.getElementById('confirm-title').innerText = title;
+      document.getElementById('confirm-message').innerText = message;
+      pendingConfirmCallback = onConfirm;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.getElementById('confirm-yes-btn').addEventListener('click', () => {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (typeof pendingConfirmCallback === 'function') {
+        pendingConfirmCallback();
+        pendingConfirmCallback = null;
+      }
+    });
+
+    document.getElementById('confirm-no-btn').addEventListener('click', () => {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingConfirmCallback = null;
+    });
+
+    function addTournamentVar() {
+      if (currentRole !== 'admin') return;
+      const keyEl = document.getElementById('tvar-key');
+      const valEl = document.getElementById('tvar-val');
+      const key = keyEl.value.trim();
+      const value = valEl.value.trim();
+      if (!key || !value) {
+        showToast('أدخل اسم المتغير وقيمته!', 'warning');
+        return;
+      }
+      state.tournamentVars.push({ id: 'tv_' + Date.now(), key, value });
+      keyEl.value = '';
+      valEl.value = '';
+      saveState();
+      renderCustomVarsUI();
+      showToast(`تمت إضافة متغير البطولة "${key}"`, 'success');
+    }
+
+    function removeTournamentVar(varId) {
+      if (currentRole !== 'admin') return;
+      state.tournamentVars = state.tournamentVars.filter(v => v.id !== varId);
+      saveState();
+      renderCustomVarsUI();
+    }
+
+    function addPlayerCustomField() {
+      if (currentRole !== 'admin') return;
+      const inp = document.getElementById('pvar-label');
+      const label = inp.value.trim();
+      if (!label) {
+        showToast('أدخل اسم المتغير الخاص باللاعبين!', 'warning');
+        return;
+      }
+      state.playerCustomFields.push({ id: 'pf_' + Date.now(), label });
+      inp.value = '';
+      saveState();
+      renderCustomVarsUI();
+      renderStandings();
+      showToast(`تمت إضافة متغير "${label}" لجميع اللاعبين`, 'success');
+    }
+
+    function removePlayerCustomField(fieldId) {
+      if (currentRole !== 'admin') return;
+      state.playerCustomFields = state.playerCustomFields.filter(f => f.id !== fieldId);
+      state.players.forEach(p => {
+        if (p.customValues) delete p.customValues[fieldId];
+      });
+      saveState();
+      renderCustomVarsUI();
+      renderStandings();
+    }
+
+    function updatePlayerCustomValue(playerId, fieldId, val) {
+      if (currentRole !== 'admin') return;
+      const p = state.players.find(x => x.id === playerId);
+      if (!p) return;
+      if (!p.customValues) p.customValues = {};
+      p.customValues[fieldId] = val.trim();
+      saveState();
+      renderStandings();
+    }
+
+    function renderCustomVarsUI() {
+      const displayStrip = document.getElementById('custom-vars-display');
+      if (state.tournamentVars.length > 0) {
+        displayStrip.innerHTML = state.tournamentVars.map(v => `
+          <span class="px-3 py-1 rounded-full bg-purple-950/90 border border-yellow-500/35 text-xs font-bold text-yellow-200">
+            <span class="text-pink-300">${escapeHtml(v.key)}:</span> ${escapeHtml(v.value)}
+          </span>
+        `).join('');
+      } else {
+        displayStrip.innerHTML = '';
+      }
+
+      const tvarList = document.getElementById('tvar-list');
+      if (tvarList) {
+        tvarList.innerHTML = state.tournamentVars.map(v => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-950 border border-purple-500/40 text-xs text-white font-bold">
+            <span>${escapeHtml(v.key)}: <strong class="text-yellow-300">${escapeHtml(v.value)}</strong></span>
+            <button onclick="removeTournamentVar('${v.id}')" class="text-rose-400 hover:text-rose-200 font-black cursor-pointer">✕</button>
+          </span>
+        `).join('') || '<span class="text-[11px] text-slate-500">لا توجد متغيرات إضافية للبطولة</span>';
+      }
+
+      const pvarList = document.getElementById('pvar-fields-list');
+      if (pvarList) {
+        pvarList.innerHTML = state.playerCustomFields.map(f => `
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/50 border border-yellow-500/40 text-xs text-yellow-200 font-bold">
+            <span>${escapeHtml(f.label)}</span>
+            <button onclick="removePlayerCustomField('${f.id}')" class="text-rose-400 hover:text-rose-200 font-black cursor-pointer">✕</button>
+          </span>
+        `).join('') || '<span class="text-[11px] text-slate-500">لا توجد متغيرات مخصصة للاعبين</span>';
+      }
+    }
+
+    function updateMeta(key, value) {
+      if (currentRole !== 'admin') return;
+      const clean = value.trim();
+      if (clean) {
+        state.meta[key] = clean;
+        saveState();
+      }
+    }
+
+    function updatePointsPerWin(val) {
+      if (currentRole !== 'admin') return;
+      state.pointsPerWin = parseInt(val, 10) || 3;
+      saveState();
+      showToast(`تم ضبط نقاط الفوز التلقائية إلى ${state.pointsPerWin} نقاط`, 'info');
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      saveState(currentRole === 'admin');
+      renderAll();
+    }
+
+    function addNewPlayer() {
+      if (currentRole !== 'admin') return;
+      const input = document.getElementById('new-player-input');
+      const groupSelect = document.getElementById('target-group-select');
+      const name = input.value.trim();
+      if (!name) {
+        showToast('يرجى كتابة اسم اللاعب أولاً!', 'warning');
+        input.focus();
+        return;
+      }
+      const chosenGroup = groupSelect.value || (state.groups[0] ? state.groups[0].id : 'g_a');
+      state.players.push({
+        id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        name,
+        wins: 0,
+        losses: 0,
+        points: 0,
+        groupId: chosenGroup,
+        customValues: {},
+        matchesLog: []
+      });
+      input.value = '';
+      saveState();
+      renderAll();
+      showToast(`تمت إضافة مربع اللاعب "${name}" بنجاح`, 'success');
+    }
+
+    function removePlayer(playerId) {
+      if (currentRole !== 'admin') return;
+      const player = state.players.find(p => p.id === playerId);
+      if (!player) return;
+      showConfirm('حذف مربع اللاعب', `هل تريد إزالة اللاعب "${player.name}" من البطولة؟`, () => {
+        state.players = state.players.filter(p => p.id !== playerId);
+        state.players.forEach(p => {
+          if (Array.isArray(p.matchesLog)) {
+            p.matchesLog = p.matchesLog.filter(m => m.opponentId !== playerId);
+          }
+        });
+        expandedPlayers.delete(playerId);
+        saveState();
+        renderAll();
+        showToast(`تم حذف اللاعب "${player.name}"`, 'danger');
+      });
+    }
+
+    function renamePlayer(playerId, newName) {
+      if (currentRole !== 'admin') return;
+      const clean = newName.trim();
+      const player = state.players.find(p => p.id === playerId);
+      if (player && clean && player.name !== clean) {
+        player.name = clean;
+        saveState();
+        renderAll();
+        showToast(`تم تعديل الاسم إلى "${clean}"`, 'info');
+      }
+    }
+
+    function getMatchesPlayed(player) {
+      const wlSum = (player.wins || 0) + (player.losses || 0);
+      const logLen = Array.isArray(player.matchesLog) ? player.matchesLog.length : 0;
+      return Math.max(wlSum, logLen);
+    }
+
+    function getOpponentStats(player) {
+      const logs = Array.isArray(player.matchesLog) ? player.matchesLog : [];
+      const playedMap = new Map();
+      logs.forEach(entry => {
+        const opp = state.players.find(p => p.id === entry.opponentId);
+        if (!opp) return;
+        if (!playedMap.has(opp.id)) {
+          playedMap.set(opp.id, { opponentId: opp.id, name: opp.name, results: [], logIds: [] });
+        }
+        const rec = playedMap.get(opp.id);
+        rec.results.push(entry.result);
+        rec.logIds.push(entry.id);
+      });
+      const playedList = Array.from(playedMap.values());
+      const playedIds = new Set(playedMap.keys());
+      const candidatePool = state.mode === 'groups'
+        ? state.players.filter(p => p.id !== player.id && p.groupId === player.groupId)
+        : state.players.filter(p => p.id !== player.id);
+      const remainingList = candidatePool.filter(p => !playedIds.has(p.id));
+      return { playedList, uniqueCount: playedList.length, totalLoggedMatches: logs.length, remainingList };
+    }
+
+    function populateMatchSelects() {
+      const selA = document.getElementById('match-player-a');
+      const selB = document.getElementById('match-player-b');
+      if (!selA || !selB) return;
+      const prevA = selA.value;
+      const prevB = selB.value;
+      const optionsHtml = state.players.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
+      selA.innerHTML = optionsHtml;
+      selB.innerHTML = optionsHtml;
+      if (prevA && state.players.some(p => p.id === prevA)) selA.value = prevA;
+      else if (state.players[0]) selA.value = state.players[0].id;
+      if (prevB && state.players.some(p => p.id === prevB) && prevB !== selA.value) selB.value = prevB;
+      else if (state.players[1]) selB.value = state.players[1].id;
+    }
+
+    function recordQuickMatch(winnerSide) {
+      if (currentRole !== 'admin') return;
+      const idA = document.getElementById('match-player-a').value;
+      const idB = document.getElementById('match-player-b').value;
+      if (!idA || !idB || idA === idB) {
+        showToast('اختر لاعبين مختلفين أولاً!', 'warning');
+        return;
+      }
+      const playerA = state.players.find(p => p.id === idA);
+      const playerB = state.players.find(p => p.id === idB);
+      if (!playerA || !playerB) return;
+
+      const winner = winnerSide === 'A' ? playerA : playerB;
+      const loser = winnerSide === 'A' ? playerB : playerA;
+      const matchPairId = 'm_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+
+      winner.wins += 1;
+      winner.points += state.pointsPerWin;
+      winner.matchesLog.push({ id: matchPairId, opponentId: loser.id, result: 'win', timestamp: Date.now() });
+
+      loser.losses += 1;
+      loser.matchesLog.push({ id: matchPairId, opponentId: winner.id, result: 'loss', timestamp: Date.now() });
+
+      saveState();
+      renderStandings();
+      showToast(`تم تسجيل فوز "${winner.name}" على "${loser.name}" (+${state.pointsPerWin} نقاط)`, 'success');
+    }
+
+    function addManualOpponentRecord(playerId) {
+      if (currentRole !== 'admin') return;
+      const oppSelect = document.getElementById(`manual-opp-select-${playerId}`);
+      const resSelect = document.getElementById(`manual-opp-res-${playerId}`);
+      if (!oppSelect || !resSelect) return;
+      const oppId = oppSelect.value;
+      const result = resSelect.value;
+      const player = state.players.find(p => p.id === playerId);
+      const opponent = state.players.find(p => p.id === oppId);
+      if (!player || !opponent) return;
+
+      const matchPairId = 'm_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      if (result === 'win') {
+        player.wins += 1;
+        player.points += state.pointsPerWin;
+        opponent.losses += 1;
+      } else {
+        player.losses += 1;
+        opponent.wins += 1;
+        opponent.points += state.pointsPerWin;
+      }
+      player.matchesLog.push({ id: matchPairId, opponentId: opponent.id, result, timestamp: Date.now() });
+      opponent.matchesLog.push({ id: matchPairId, opponentId: player.id, result: result === 'win' ? 'loss' : 'win', timestamp: Date.now() });
+
+      saveState();
+      renderStandings();
+      showToast(`تمت إضافة المواجهة بين "${player.name}" و "${opponent.name}"`, 'success');
+    }
+
+    function removeOpponentMatch(playerId, logId) {
+      if (currentRole !== 'admin') return;
+      const player = state.players.find(p => p.id === playerId);
+      if (!player || !Array.isArray(player.matchesLog)) return;
+      const entry = player.matchesLog.find(m => m.id === logId);
+      if (!entry) return;
+      const opponent = state.players.find(p => p.id === entry.opponentId);
+
+      if (entry.result === 'win') {
+        player.wins = Math.max(0, player.wins - 1);
+        player.points = Math.max(0, player.points - state.pointsPerWin);
+      } else {
+        player.losses = Math.max(0, player.losses - 1);
+      }
+      player.matchesLog = player.matchesLog.filter(m => m.id !== logId);
+
+      if (opponent && Array.isArray(opponent.matchesLog)) {
+        const oppEntry = opponent.matchesLog.find(m => m.id === logId);
+        if (oppEntry) {
+          if (oppEntry.result === 'win') {
+            opponent.wins = Math.max(0, opponent.wins - 1);
+            opponent.points = Math.max(0, opponent.points - state.pointsPerWin);
+          } else {
+            opponent.losses = Math.max(0, opponent.losses - 1);
+          }
+          opponent.matchesLog = opponent.matchesLog.filter(m => m.id !== logId);
+        }
+      }
+      saveState();
+      renderStandings();
+      showToast('تم حذف المواجهة وتحديث الإحصائيات', 'info');
+    }
+
+    function togglePlayerDrawer(playerId) {
+      if (expandedPlayers.has(playerId)) expandedPlayers.delete(playerId);
+      else expandedPlayers.add(playerId);
+      renderStandings();
+    }
+
+    function adjustStat(playerId, field, delta) {
+      if (currentRole !== 'admin') return;
+      const player = state.players.find(p => p.id === playerId);
+      if (!player) return;
+      if (field === 'wins') {
+        if (delta > 0) { player.wins += 1; player.points += state.pointsPerWin; }
+        else if (delta < 0 && player.wins > 0) { player.wins -= 1; player.points = Math.max(0, player.points - state.pointsPerWin); }
+      } else if (field === 'losses') {
+        if (delta > 0) player.losses += 1;
+        else if (delta < 0 && player.losses > 0) player.losses -= 1;
+      } else if (field === 'points') {
+        player.points = Math.max(0, player.points + delta);
+      }
+      saveState();
+      renderStandings();
+    }
+
+    function addNewGroup() {
+      if (currentRole !== 'admin') return;
+      const input = document.getElementById('new-group-input');
+      const name = input.value.trim();
+      if (!name) { showToast('اكتب اسم الفريق أو المجموعة أولاً!', 'warning'); return; }
+      state.groups.push({ id: 'g_' + Date.now(), name });
+      input.value = '';
+      saveState();
+      renderAll();
+      showToast(`تمت إضافة "${name}" بنجاح`, 'success');
+    }
+
+    function removeGroup(groupId) {
+      if (currentRole !== 'admin') return;
+      if (state.groups.length <= 1) { showToast('يجب بقاء مجموعة واحدة على الأقل!', 'warning'); return; }
+      const grp = state.groups.find(g => g.id === groupId);
+      if (!grp) return;
+      showConfirm('حذف الفريق / المجموعة', `هل تريد حذف "${grp.name}"؟`, () => {
+        state.groups = state.groups.filter(g => g.id !== groupId);
+        const fallbackId = state.groups[0].id;
+        state.players.forEach(p => { if (p.groupId === groupId) p.groupId = fallbackId; });
+        saveState();
+        renderAll();
+        showToast(`تم حذف "${grp.name}"`, 'danger');
+      });
+    }
+
+    function renameGroup(groupId, newName) {
+      if (currentRole !== 'admin') return;
+      const clean = newName.trim();
+      const grp = state.groups.find(g => g.id === groupId);
+      if (grp && clean && grp.name !== clean) {
+        grp.name = clean;
+        saveState();
+        populateGroupSelect();
+      }
+    }
+
+    function movePlayerToGroup(playerId, newGroupId) {
+      if (currentRole !== 'admin') return;
+      const player = state.players.find(p => p.id === playerId);
+      if (player) { player.groupId = newGroupId; saveState(); renderAll(); }
+    }
+
+    function getSortedPlayers(list) {
+      return [...list].sort((a, b) => {
+        if (b.points !== a.points) return b.points - a.points;
+        if (b.wins !== a.wins) return b.wins - a.wins;
+        return a.losses - b.losses;
+      });
+    }
+
+    function populateGroupSelect() {
+      const select = document.getElementById('target-group-select');
+      if (select) {
+        select.innerHTML = state.groups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join('');
+      }
+    }
+
+    function renderPlayerCustomBadges(player) {
+      if (!Array.isArray(state.playerCustomFields) || state.playerCustomFields.length === 0) return '';
+      const isAdmin = currentRole === 'admin';
+      const items = state.playerCustomFields.map(f => {
+        const val = (player.customValues && player.customValues[f.id]) || '';
+        if (!isAdmin && !val) return '';
+        if (isAdmin) {
+          return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-900 border border-yellow-500/30 text-[10px] text-yellow-200">
+            <span>${escapeHtml(f.label)}:</span>
+            <input
+              type="text"
+              value="${escapeHtml(val)}"
+              placeholder="-"
+              onchange="updatePlayerCustomValue('${player.id}', '${f.id}', this.value)"
+              class="w-16 bg-transparent border-b border-yellow-500/40 text-white font-bold outline-none px-0.5"
+            />
+          </span>`;
+        }
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-900 border border-yellow-500/30 text-[10px] text-yellow-200 font-bold">
+          <span>${escapeHtml(f.label)}:</span> <strong>${escapeHtml(val)}</strong>
+        </span>`;
+      }).filter(Boolean).join('');
+
+      return items ? `<div class="flex flex-wrap gap-1 mt-1">${items}</div>` : '';
+    }
+
+    function renderStandings() {
+      document.getElementById('total-players-badge').innerText = state.players.length;
+      populateGroupSelect();
+      populateMatchSelects();
+
+      const tabUnified = document.getElementById('tab-unified');
+      const tabGroups = document.getElementById('tab-groups');
+      const unifiedView = document.getElementById('unified-view');
+      const groupsView = document.getElementById('groups-view');
+      const addGroupBar = document.getElementById('add-group-bar');
+      const targetGroupSelect = document.getElementById('target-group-select');
+      const heading = document.getElementById('section-heading');
+
+      if (state.mode === 'unified') {
+        tabUnified.className = 'flex-1 md:flex-initial px-4 sm:px-6 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-pink-600 to-purple-700 text-white shadow-md cursor-pointer';
+        tabGroups.className = 'flex-1 md:flex-initial px-4 sm:px-6 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm text-slate-400 hover:text-white cursor-pointer';
+        unifiedView.classList.remove('hidden');
+        groupsView.classList.add('hidden');
+        addGroupBar.classList.add('hidden');
+        targetGroupSelect.classList.add('hidden');
+        heading.innerHTML = `<span class="text-yellow-400">📊</span><span>جدول الترتيب — النظام الموحد (الكل ضد الكل)</span>`;
+        renderUnifiedList();
+      } else {
+        tabGroups.className = 'flex-1 md:flex-initial px-4 sm:px-6 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-gradient-to-r from-yellow-500 to-amber-600 text-slate-950 shadow-md cursor-pointer';
+        tabUnified.className = 'flex-1 md:flex-initial px-4 sm:px-6 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm text-slate-400 hover:text-white cursor-pointer';
+        unifiedView.classList.add('hidden');
+        groupsView.classList.remove('hidden');
+        if (currentRole === 'admin') {
+          addGroupBar.classList.remove('hidden');
+          targetGroupSelect.classList.remove('hidden');
+        }
+        heading.innerHTML = `<span class="text-yellow-400">🛡️</span><span>الفرق والمجموعات</span>`;
+        renderGroupsList();
+      }
+    }
+
+    function renderUnifiedList() {
+      const container = document.getElementById('unified-players-list');
+      const sorted = getSortedPlayers(state.players);
+      const isAdmin = currentRole === 'admin';
+
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="glass-panel rounded-2xl p-8 text-center text-slate-400 text-sm">لا يوجد لاعبون حالياً.</div>`;
+        return;
+      }
+
+      container.innerHTML = sorted.map((player, index) => {
+        const rank = index + 1;
+        const isQualified = rank <= 8;
+        const matchesPlayed = getMatchesPlayed(player);
+        const oppStats = getOpponentStats(player);
+        const isExpanded = expandedPlayers.has(player.id);
+        const otherPlayers = state.players.filter(p => p.id !== player.id);
+
+        const rankBadge = rank === 1
+          ? 'bg-gradient-to-br from-yellow-300 to-amber-600 text-slate-950 shadow-[0_0_12px_rgba(234,179,8,0.6)]'
+          : isQualified
+            ? 'bg-purple-800/90 border border-yellow-500/50 text-yellow-300'
+            : 'bg-slate-800/90 border border-slate-700 text-slate-300';
+
+        const opponentChipsHtml = oppStats.playedList.length > 0
+          ? oppStats.playedList.map(item => {
+              const badges = item.results.map(r => r === 'win'
+                ? '<span class="text-emerald-400 font-black">✓</span>'
+                : '<span class="text-rose-400 font-black">✗</span>'
+              ).join('');
+              return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-950/90 border border-purple-500/35 text-[11px] text-purple-100 font-bold">
+                <span>${escapeHtml(item.name)}</span><span>${badges}</span>
+              </span>`;
+            }).join('')
+          : `<span class="text-[11px] text-slate-400">لم يتم تسجيل مواجهات بعد</span>`;
+
+        return `
+          <div class="player-card-row glass-panel rounded-2xl p-3 sm:px-4 sm:py-3 border border-purple-500/25 ${isQualified ? 'qualified-glow' : ''}">
+            <div class="grid grid-cols-12 gap-2 items-center">
+              <div class="col-span-2 sm:col-span-1 flex items-center justify-center">
+                <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm ${rankBadge}">${rank}</span>
+              </div>
+
+              <div class="col-span-8 ${isAdmin ? 'sm:col-span-3' : 'sm:col-span-4'} flex flex-col gap-1 pr-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span
+                    contenteditable="${isAdmin}"
+                    onblur="renamePlayer('${player.id}', this.innerText)"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
+                    class="font-extrabold text-sm sm:text-base text-white outline-none focus:bg-purple-900/60 focus:px-2 rounded transition-all ${isAdmin ? 'cursor-text' : ''} truncate"
+                  >${escapeHtml(player.name)}</span>
+                  ${isQualified ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 font-bold shrink-0">متأهل</span>' : ''}
+                </div>
+                ${renderPlayerCustomBadges(player)}
+                <button onclick="togglePlayerDrawer('${player.id}')" class="btn-action self-start inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-purple-900/70 hover:bg-pink-700/70 border border-purple-400/35 text-[11px] text-purple-100 font-bold cursor-pointer">
+                  <span>👥 الخصوم (${oppStats.uniqueCount})</span>
+                  <span class="text-[9px]">${isExpanded ? '▲' : '▼'}</span>
+                </button>
+              </div>
+
+              ${isAdmin ? `
+                <div class="col-span-2 sm:hidden flex justify-end">
+                  <button onclick="removePlayer('${player.id}')" class="btn-action w-8 h-8 rounded-xl bg-red-950/70 hover:bg-red-800 border border-red-500/30 text-red-300 flex items-center justify-center text-xs cursor-pointer">🗑️</button>
+                </div>
+              ` : ''}
+
+              <div class="col-span-3 sm:col-span-1 flex flex-col items-center justify-center bg-sky-950/50 rounded-xl p-1.5 border border-sky-500/30">
+                <span class="text-[10px] text-sky-300 font-bold sm:hidden mb-0.5">لعب</span>
+                <span class="font-black text-sky-300 text-sm sm:text-base">${matchesPlayed}</span>
+              </div>
+
+              <div class="col-span-3 sm:col-span-2 flex flex-col items-center bg-slate-950/60 rounded-xl p-1.5 border border-emerald-500/20">
+                <span class="text-[10px] text-emerald-400 font-bold sm:hidden mb-0.5">فوز</span>
+                <div class="flex items-center gap-1.5">
+                  ${isAdmin ? `<button onclick="adjustStat('${player.id}', 'wins', -1)" class="btn-action w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-black text-xs flex items-center justify-center cursor-pointer">-</button>` : ''}
+                  <span class="w-6 text-center font-black text-emerald-300 text-sm">${player.wins}</span>
+                  ${isAdmin ? `<button onclick="adjustStat('${player.id}', 'wins', 1)" class="btn-action w-6 h-6 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center cursor-pointer">+</button>` : ''}
+                </div>
+              </div>
+
+              <div class="col-span-3 sm:col-span-2 flex flex-col items-center bg-slate-950/60 rounded-xl p-1.5 border border-rose-500/20">
+                <span class="text-[10px] text-rose-400 font-bold sm:hidden mb-0.5">خسارة</span>
+                <div class="flex items-center gap-1.5">
+                  ${isAdmin ? `<button onclick="adjustStat('${player.id}', 'losses', -1)" class="btn-action w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-black text-xs flex items-center justify-center cursor-pointer">-</button>` : ''}
+                  <span class="w-6 text-center font-black text-rose-300 text-sm">${player.losses}</span>
+                  ${isAdmin ? `<button onclick="adjustStat('${player.id}', 'losses', 1)" class="btn-action w-6 h-6 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-black text-xs flex items-center justify-center cursor-pointer">+</button>` : ''}
+                </div>
+              </div>
+
+              <div class="col-span-3 sm:col-span-2 flex flex-col items-center bg-gradient-to-b from-yellow-500/15 to-amber-900/20 rounded-xl p-1.5 border border-yellow-500/40">
+                <span class="text-[10px] text-yellow-300 font-bold sm:hidden mb-0.5">النقاط</span>
+                <div class="flex items-center gap-1.5">
+                  ${isAdmin ? `<button onclick="adjustStat('${player.id}', 'points', -1)" class="btn-action w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-yellow-200 font-black text-xs flex items-center justify-center cursor-pointer">-</button>` : ''}
+                  <span class="w-7 text-center font-black text-yellow-300 text-base">${player.points}</span>
+                  ${isAdmin ? `<button onclick="adjustStat('${player.id}', 'points', 1)" class="btn-action w-6 h-6 rounded-lg bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-black text-xs flex items-center justify-center cursor-pointer">+</button>` : ''}
+                </div>
+              </div>
+
+              ${isAdmin ? `
+                <div class="hidden sm:flex sm:col-span-1 justify-center">
+                  <button onclick="removePlayer('${player.id}')" class="btn-action w-8 h-8 rounded-xl bg-red-950/60 hover:bg-red-800 border border-red-500/30 text-red-300 flex items-center justify-center text-xs cursor-pointer">🗑️</button>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="mt-2.5 pt-2 border-t border-purple-500/15 flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="text-[11px] font-extrabold text-sky-300 ml-1">
+                🎮 لعب ${matchesPlayed} ${matchesPlayed === 1 ? 'مباراة' : 'مباريات'} (ضد ${oppStats.uniqueCount} ${oppStats.uniqueCount === 1 ? 'لاعب' : 'لاعبين'}):
+              </span>
+              ${opponentChipsHtml}
+            </div>
+
+            ${isExpanded ? `
+              <div class="mt-3 p-3.5 rounded-xl bg-slate-950/90 border border-pink-500/35 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-purple-500/20 pb-2">
+                  <div class="text-xs font-black text-pink-300">
+                    📋 سجل مواجهات "${escapeHtml(player.name)}" التفصيلي (لعب: ${matchesPlayed} | واجه: ${oppStats.uniqueCount} لاعبين)
+                  </div>
+                  <button onclick="togglePlayerDrawer('${player.id}')" class="text-[11px] text-slate-400 hover:text-white cursor-pointer">إغلاق ✕</button>
+                </div>
+
+                ${isAdmin ? `
+                  <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-purple-950/40 p-2.5 rounded-xl border border-purple-500/25">
+                    <span class="text-xs font-bold text-purple-200 shrink-0">إضافة خصم لعبه:</span>
+                    <select id="manual-opp-select-${player.id}" class="flex-1 bg-slate-900 border border-purple-500/40 rounded-lg px-2.5 py-1.5 text-xs text-white font-bold outline-none">
+                      ${otherPlayers.map(op => `<option value="${op.id}">${escapeHtml(op.name)}</option>`).join('')}
+                    </select>
+                    <select id="manual-opp-res-${player.id}" class="bg-slate-900 border border-purple-500/40 rounded-lg px-2.5 py-1.5 text-xs text-yellow-300 font-bold outline-none">
+                      <option value="win">فاز ${escapeHtml(player.name)} (✓)</option>
+                      <option value="loss">خسر ${escapeHtml(player.name)} (✗)</option>
+                    </select>
+                    <button onclick="addManualOpponentRecord('${player.id}')" class="btn-action px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-pink-600 to-purple-700 text-white font-extrabold text-xs cursor-pointer">+ تسجيل المواجهة</button>
+                  </div>
+                ` : ''}
+
+                <div class="space-y-1.5">
+                  <div class="text-[11px] font-bold text-slate-300">اللاعبون الذين لعب ضدهم (${oppStats.uniqueCount} لاعبين / ${oppStats.totalLoggedMatches} مواجهات مسجلة):</div>
+                  ${(player.matchesLog && player.matchesLog.length > 0) ? `
+                    <div class="flex flex-wrap gap-1.5">
+                      ${player.matchesLog.map(m => {
+                        const opp = state.players.find(p => p.id === m.opponentId);
+                        const oppName = opp ? opp.name : 'لاعب محذوف';
+                        const isWin = m.result === 'win';
+                        return `
+                          <div class="opponent-chip inline-flex items-center gap-2 px-2.5 py-1 rounded-lg border text-xs font-bold ${isWin ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-200' : 'bg-rose-950/60 border-rose-500/40 text-rose-200'}">
+                            <span>${isWin ? '✓ فاز على' : '✗ خسر أمام'} <strong>${escapeHtml(oppName)}</strong></span>
+                            ${isAdmin ? `<button onclick="removeOpponentMatch('${player.id}', '${m.id}')" class="text-slate-400 hover:text-white font-black cursor-pointer">✕</button>` : ''}
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : `<p class="text-xs text-slate-400">لا توجد مواجهات مسجلة في السجل بعد.</p>`}
+                </div>
+
+                <div class="space-y-1.5 pt-2 border-t border-purple-500/15">
+                  <div class="text-[11px] font-bold text-amber-300">⏳ اللاعبون المتبقون الذين لم يلعب ضدهم بعد (${oppStats.remainingList.length}):</div>
+                  ${oppStats.remainingList.length > 0 ? `
+                    <div class="flex flex-wrap gap-1.5">
+                      ${oppStats.remainingList.map(rem => `<span class="px-2 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-[11px] text-slate-300">${escapeHtml(rem.name)}</span>`).join('')}
+                    </div>
+                  ` : `<p class="text-xs text-emerald-400 font-bold">✅ أكمل اللعب ضد جميع اللاعبين!</p>`}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGroupsList() {
+      const container = document.getElementById('groups-container');
+      const isAdmin = currentRole === 'admin';
+      container.innerHTML = state.groups.map(group => {
+        const groupPlayers = getSortedPlayers(state.players.filter(p => p.groupId === group.id));
+        const otherGroups = state.groups.filter(g => g.id !== group.id);
+
+        return `
+          <div class="glass-panel gold-border rounded-2xl p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-yellow-500/25">
+                <div class="flex items-center gap-2">
+                  <span class="text-yellow-400 text-base">🛡️</span>
+                  <h3
+                    contenteditable="${isAdmin}"
+                    onblur="renameGroup('${group.id}', this.innerText)"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
+                    class="font-black text-base text-yellow-300 outline-none focus:bg-purple-900/60 px-1.5 rounded"
+                  >${escapeHtml(group.name)}</h3>
+                  <span class="text-[11px] text-slate-400">(${groupPlayers.length})</span>
+                </div>
+                ${isAdmin ? `<button onclick="removeGroup('${group.id}')" class="btn-action px-2.5 py-1 rounded-lg bg-red-950/70 hover:bg-red-800 border border-red-500/30 text-red-300 text-xs font-bold cursor-pointer">حذف الفريق</button>` : ''}
+              </div>
+
+              <div class="space-y-2">
+                ${groupPlayers.length === 0 ? `<p class="text-xs text-slate-400 text-center py-4">لا يوجد لاعبون في هذا الفريق</p>` : ''}
+                ${groupPlayers.map((p, idx) => {
+                  const matchesPlayed = getMatchesPlayed(p);
+                  const oppStats = getOpponentStats(p);
+                  return `
+                  <div class="bg-slate-950/75 rounded-xl p-2.5 border ${idx < 2 ? 'border-yellow-500/40' : 'border-purple-500/20'} space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-6 h-6 rounded-lg ${idx < 2 ? 'bg-yellow-500 text-slate-950' : 'bg-slate-800 text-slate-300'} font-black text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                        <span class="font-bold text-sm text-white truncate">${escapeHtml(p.name)}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-sky-950/80 border border-sky-500/30 text-sky-300 text-[10px] font-extrabold shrink-0">لعب: ${matchesPlayed}</span>
+                      </div>
+                      ${isAdmin ? `
+                        <div class="flex items-center gap-1 shrink-0">
+                          ${otherGroups.length > 0 ? `
+                            <select onchange="movePlayerToGroup('${p.id}', this.value)" class="bg-slate-900 text-[10px] text-purple-200 border border-purple-500/30 rounded-lg px-1.5 py-1 outline-none cursor-pointer">
+                              <option value="${group.id}" selected>نقل...</option>
+                              ${otherGroups.map(og => `<option value="${og.id}">${escapeHtml(og.name)}</option>`).join('')}
+                            </select>
+                          ` : ''}
+                          <button onclick="removePlayer('${p.id}')" class="btn-action w-6 h-6 rounded-lg bg-red-950/70 hover:bg-red-800 text-red-300 text-[11px] flex items-center justify-center cursor-pointer">✕</button>
+                        </div>
+                      ` : ''}
+                    </div>
+
+                    ${renderPlayerCustomBadges(p)}
+
+                    <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+                      <div class="bg-emerald-950/40 border border-emerald-500/20 rounded-lg py-1 px-1 flex items-center ${isAdmin ? 'justify-between' : 'justify-center'}">
+                        ${isAdmin ? `<button onclick="adjustStat('${p.id}', 'wins', -1)" class="w-5 h-5 rounded bg-slate-800 text-slate-300 font-bold cursor-pointer">-</button>` : ''}
+                        <span class="text-emerald-300 font-extrabold">فوز: ${p.wins}</span>
+                        ${isAdmin ? `<button onclick="adjustStat('${p.id}', 'wins', 1)" class="w-5 h-5 rounded bg-emerald-600 text-white font-bold cursor-pointer">+</button>` : ''}
+                      </div>
+                      <div class="bg-rose-950/40 border border-rose-500/20 rounded-lg py-1 px-1 flex items-center ${isAdmin ? 'justify-between' : 'justify-center'}">
+                        ${isAdmin ? `<button onclick="adjustStat('${p.id}', 'losses', -1)" class="w-5 h-5 rounded bg-slate-800 text-slate-300 font-bold cursor-pointer">-</button>` : ''}
+                        <span class="text-rose-300 font-extrabold">خسارة: ${p.losses}</span>
+                        ${isAdmin ? `<button onclick="adjustStat('${p.id}', 'losses', 1)" class="w-5 h-5 rounded bg-rose-600 text-white font-bold cursor-pointer">+</button>` : ''}
+                      </div>
+                      <div class="bg-yellow-500/15 border border-yellow-500/35 rounded-lg py-1 px-1 flex items-center ${isAdmin ? 'justify-between' : 'justify-center'}">
+                        ${isAdmin ? `<button onclick="adjustStat('${p.id}', 'points', -1)" class="w-5 h-5 rounded bg-slate-800 text-yellow-200 font-bold cursor-pointer">-</button>` : ''}
+                        <span class="text-yellow-300 font-black">نقاط: ${p.points}</span>
+                        ${isAdmin ? `<button onclick="adjustStat('${p.id}', 'points', 1)" class="w-5 h-5 rounded bg-yellow-500 text-slate-950 font-bold cursor-pointer">+</button>` : ''}
+                      </div>
+                    </div>
+
+                    <div class="text-[11px] text-slate-300 flex flex-wrap items-center gap-1 pt-1 border-t border-purple-500/15">
+                      <span class="text-sky-300 font-bold">ضد (${oppStats.uniqueCount}):</span>
+                      ${oppStats.playedList.length > 0
+                        ? oppStats.playedList.map(op => `<span class="px-1.5 py-0.5 rounded bg-purple-950 border border-purple-500/30 text-[10px]">${escapeHtml(op.name)} (${op.results.map(r => r === 'win' ? '✓' : '✗').join('')})</span>`).join('')
+                        : '<span class="text-slate-500 text-[10px]">لا يوجد بعد</span>'
+                      }
+                    </div>
+                  </div>
+                `}).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function autoSeedTop8() {
+      if (currentRole !== 'admin') return;
+      let qualifiers = [];
+      if (state.mode === 'unified') {
+        qualifiers = getSortedPlayers(state.players).slice(0, 8).map(p => p.name);
+      } else {
+        state.groups.forEach(g => {
+          const top2 = getSortedPlayers(state.players.filter(p => p.groupId === g.id)).slice(0, 2);
+          qualifiers.push(...top2.map(p => p.name));
+        });
+        if (qualifiers.length < 8) {
+          const rest = getSortedPlayers(state.players).map(p => p.name).filter(name => !qualifiers.includes(name));
+          qualifiers.push(...rest.slice(0, 8 - qualifiers.length));
+        }
+        qualifiers = qualifiers.slice(0, 8);
+      }
+
+      if (qualifiers.length < 2) { showToast('لا يوجد عدد كافٍ من اللاعبين!', 'warning'); return; }
+
+      while (state.knockout.qf.length < 4) {
+        state.knockout.qf.push({ id: 'qf_' + Date.now() + '_' + state.knockout.qf.length, label: `ربع النهائي ${state.knockout.qf.length + 1}`, p1: '', p2: '', winner: '' });
+      }
+
+      const pairings = [
+        [qualifiers[0] || '', qualifiers[7] || ''],
+        [qualifiers[3] || '', qualifiers[4] || ''],
+        [qualifiers[1] || '', qualifiers[6] || ''],
+        [qualifiers[2] || '', qualifiers[5] || '']
+      ];
+
+      pairings.forEach((pair, idx) => {
+        if (state.knockout.qf[idx]) {
+          state.knockout.qf[idx].p1 = pair[0];
+          state.knockout.qf[idx].p2 = pair[1];
+          state.knockout.qf[idx].winner = '';
+        }
+      });
+
+      state.knockout.sf.forEach(m => { m.p1 = ''; m.p2 = ''; m.winner = ''; });
+      state.knockout.final.p1 = '';
+      state.knockout.final.p2 = '';
+      state.knockout.final.winner = '';
+
+      saveState();
+      renderKnockout();
+      showToast('تم تأهيل المتصدرين تلقائياً إلى ربع النهائي!', 'success');
+    }
+
+    function setMatchPlayer(stage, matchId, slotKey, playerName) {
+      if (currentRole !== 'admin') return;
+      const match = stage === 'final' ? state.knockout.final : state.knockout[stage].find(m => m.id === matchId);
+      if (!match) return;
+      match[slotKey] = playerName;
+      if (match.winner && match.winner !== match.p1 && match.winner !== match.p2) match.winner = '';
+      saveState();
+      renderKnockout();
+    }
+
+    function advanceWinner(stage, matchId, slotKey) {
+      if (currentRole !== 'admin') return;
+      let match = null;
+      let matchIndex = -1;
+      if (stage === 'final') {
+        match = state.knockout.final;
+      } else {
+        matchIndex = state.knockout[stage].findIndex(m => m.id === matchId);
+        match = state.knockout[stage][matchIndex];
+      }
+      if (!match) return;
+      const chosenPlayer = match[slotKey];
+      if (!chosenPlayer) { showToast('اختر اسم اللاعب في هذه الخانة أولاً!', 'warning'); return; }
+      match.winner = chosenPlayer;
+
+      if (stage === 'qf') {
+        const sfIdx = Math.floor(matchIndex / 2);
+        const sfSlot = matchIndex % 2 === 0 ? 'p1' : 'p2';
+        if (state.knockout.sf[sfIdx]) {
+          state.knockout.sf[sfIdx][sfSlot] = chosenPlayer;
+          state.knockout.sf[sfIdx].winner = '';
+        }
+      } else if (stage === 'sf') {
+        const finSlot = matchIndex % 2 === 0 ? 'p1' : 'p2';
+        state.knockout.final[finSlot] = chosenPlayer;
+        state.knockout.final.winner = '';
+      } else if (stage === 'final') {
+        launchConfetti();
+        showToast(`🏆 مبروك! "${chosenPlayer}" هو بطل دوري أبطال THE ROYALS!`, 'success');
+      }
+
+      saveState();
+      renderKnockout();
+    }
+
+    function clearChampion() {
+      if (currentRole !== 'admin') return;
+      state.knockout.final.winner = '';
+      saveState();
+      renderKnockout();
+    }
+
+    function addKnockoutMatch(stage) {
+      if (currentRole !== 'admin') return;
+      const count = state.knockout[stage].length + 1;
+      state.knockout[stage].push({
+        id: stage + '_' + Date.now(),
+        label: stage === 'qf' ? `ربع النهائي ${count}` : `نصف النهائي ${count}`,
+        p1: '', p2: '', winner: ''
+      });
+      saveState();
+      renderKnockout();
+    }
+
+    function removeKnockoutMatch(stage, matchId) {
+      if (currentRole !== 'admin') return;
+      if (state.knockout[stage].length <= 1) return;
+      state.knockout[stage] = state.knockout[stage].filter(m => m.id !== matchId);
+      saveState();
+      renderKnockout();
+    }
+
+    function renderMatchCard(stage, match, canDelete = false) {
+      const isFinal = stage === 'final';
+      const isAdmin = currentRole === 'admin';
+
+      if (!isAdmin) {
+        const p1Win = match.winner && match.winner === match.p1;
+        const p2Win = match.winner && match.winner === match.p2;
+        return `
+          <div class="bg-slate-950/85 rounded-xl p-3 border ${isFinal ? 'border-yellow-400/70' : 'border-purple-500/30'} space-y-2">
+            <div class="text-[11px] font-extrabold ${isFinal ? 'text-yellow-300' : 'text-purple-300'}">${escapeHtml(match.label)}</div>
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900 border ${p1Win ? 'border-yellow-400 text-yellow-300 font-black' : 'border-slate-800 text-slate-200 font-bold'} text-xs">
+              <span>${escapeHtml(match.p1 || 'لم يُحدد بعد')}</span>
+              ${p1Win ? '<span>👑</span>' : ''}
+            </div>
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900 border ${p2Win ? 'border-yellow-400 text-yellow-300 font-black' : 'border-slate-800 text-slate-200 font-bold'} text-xs">
+              <span>${escapeHtml(match.p2 || 'لم يُحدد بعد')}</span>
+              ${p2Win ? '<span>👑</span>' : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bg-slate-950/85 rounded-xl p-3 border ${isFinal ? 'border-yellow-400/70 shadow-[0_0_15px_rgba(234,179,8,0.18)]' : 'border-purple-500/30'} space-y-2">
+          <div class="flex items-center justify-between text-[11px] font-extrabold ${isFinal ? 'text-yellow-300' : 'text-purple-300'}">
+            <span>${escapeHtml(match.label)}</span>
+            ${canDelete ? `<button onclick="removeKnockoutMatch('${stage}', '${match.id}')" class="text-rose-400 hover:text-rose-300 cursor-pointer">حذف ✕</button>` : ''}
+          </div>
+          <div class="flex items-center gap-1.5">
+            <select onchange="setMatchPlayer('${stage}', '${match.id}', 'p1', this.value)" class="flex-1 bg-slate-900 border ${match.winner && match.winner === match.p1 ? 'border-yellow-400 text-yellow-300 font-black' : 'border-slate-700 text-white font-bold'} rounded-lg px-2 py-1.5 text-xs outline-none cursor-pointer">
+              <option value="">-- اختر اللاعب الأول --</option>
+              ${match.p1 && !state.players.some(p => p.name === match.p1) ? `<option value="${escapeHtml(match.p1)}" selected>${escapeHtml(match.p1)}</option>` : ''}
+              ${state.players.map(p => `<option value="${escapeHtml(p.name)}" ${match.p1 === p.name ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}
+            </select>
+            <button onclick="advanceWinner('${stage}', '${match.id}', 'p1')" class="btn-action px-2.5 py-1.5 rounded-lg text-xs font-black cursor-pointer ${match.winner && match.winner === match.p1 ? 'bg-yellow-400 text-slate-950' : 'bg-purple-800/80 hover:bg-pink-600 text-white'}">
+              ${match.winner && match.winner === match.p1 ? '👑 تأهل' : 'فوز'}
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <select onchange="setMatchPlayer('${stage}', '${match.id}', 'p2', this.value)" class="flex-1 bg-slate-900 border ${match.winner && match.winner === match.p2 ? 'border-yellow-400 text-yellow-300 font-black' : 'border-slate-700 text-white font-bold'} rounded-lg px-2 py-1.5 text-xs outline-none cursor-pointer">
+              <option value="">-- اختر اللاعب الثاني --</option>
+              ${match.p2 && !state.players.some(p => p.name === match.p2) ? `<option value="${escapeHtml(match.p2)}" selected>${escapeHtml(match.p2)}</option>` : ''}
+              ${state.players.map(p => `<option value="${escapeHtml(p.name)}" ${match.p2 === p.name ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}
+            </select>
+            <button onclick="advanceWinner('${stage}', '${match.id}', 'p2')" class="btn-action px-2.5 py-1.5 rounded-lg text-xs font-black cursor-pointer ${match.winner && match.winner === match.p2 ? 'bg-yellow-400 text-slate-950' : 'bg-purple-800/80 hover:bg-pink-600 text-white'}">
+              ${match.winner && match.winner === match.p2 ? '👑 تأهل' : 'فوز'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKnockout() {
+      document.getElementById('qf-matches').innerHTML = state.knockout.qf.map(m => renderMatchCard('qf', m, state.knockout.qf.length > 4)).join('');
+      document.getElementById('sf-matches').innerHTML = state.knockout.sf.map(m => renderMatchCard('sf', m, state.knockout.sf.length > 2)).join('');
+      document.getElementById('final-match').innerHTML = renderMatchCard('final', state.knockout.final, false);
+
+      const champDisplay = document.getElementById('champion-display');
+      const clearChampBtn = document.getElementById('clear-champion-btn');
+      if (state.knockout.final.winner) {
+        champDisplay.innerText = state.knockout.final.winner;
+        clearChampBtn.classList.remove('hidden');
+      } else {
+        champDisplay.innerText = 'في انتظار حسم النهائي...';
+        clearChampBtn.classList.add('hidden');
+      }
+    }
+
+    function exportData() {
+      if (currentRole !== 'admin') return;
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'THE_ROYALS_Tournament_Backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل ملف النسخة الاحتياطية', 'success');
+    }
+
+    function importData(event) {
+      if (currentRole !== 'admin') return;
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && Array.isArray(imported.players) && imported.knockout) {
+            state = normalizeState(imported);
+            saveState();
+            renderAll();
+            showToast('تم استيراد بيانات البطولة بنجاح!', 'success');
+          } else {
+            showToast('ملف غير صالح!', 'danger');
+          }
+        } catch (err) {
+          showToast('حدث خطأ أثناء قراءة الملف', 'danger');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function requestResetTournament() {
+      if (currentRole !== 'admin') return;
+      showConfirm('تصفير البطولة بالكامل', 'هل أنت متأكد من تصفير جميع النقاط والمباريات والعودة للقائمة الأساسية (15 لاعباً)؟', () => {
+        state = createDefaultState();
+        saveState();
+        renderAll();
+        showToast('تمت إعادة ضبط البطولة من البداية', 'info');
+      });
+    }
+
+    function initSakuraPetals() {
+      const container = document.getElementById('sakura-container');
+      for (let i = 0; i < 16; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'sakura-petal';
+        const size = 8 + Math.random() * 10;
+        petal.style.width = size + 'px';
+        petal.style.height = (size * 0.7) + 'px';
+        petal.style.left = (Math.random() * 100) + 'vw';
+        petal.style.animationDuration = (9 + Math.random() * 12) + 's';
+        petal.style.animationDelay = (-Math.random() * 15) + 's';
+        container.appendChild(petal);
+      }
+    }
+
+    function launchConfetti() {
+      const colors = ['#fde047', '#eab308', '#ec4899', '#a855f7', '#ffffff'];
+      for (let i = 0; i < 65; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = (Math.random() * 100) + 'vw';
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = (Math.random() * 0.6) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3800);
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderAll() {
+      document.getElementById('tournament-title').innerText = state.meta.title;
+      document.getElementById('tournament-subtitle').innerText = state.meta.subtitle;
+      document.getElementById('tournament-motto').innerText = state.meta.motto;
+      const ppw = document.getElementById('points-per-win');
+      if (ppw) ppw.value = String(state.pointsPerWin);
+      applyRoleUI();
+      renderCustomVarsUI();
+      renderStandings();
+      renderKnockout();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initSakuraPetals();
+      renderAll();
+
+      if (hasCloudConfig()) {
+        updateSyncBadge('☁️ متصل أونلاين (مزامنة حية)', 'online');
+        pullFromCloud(false);
+        setInterval(() => {
+          if (currentRole === 'visitor') {
+            pullFromCloud(false);
+          }
+        }, 12000);
+      }
+    });
+  </script>
+</body>
+</html>
